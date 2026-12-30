@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<title>Our Story 2027 ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#300008;
+  color:#fff0e9;
+  font-family:'Cormorant Garamond','Cairo',serif;
+  overflow:hidden;
+}
+
+#bg{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(ellipse at center,#590d20,#300008 65%,#200005);
+  z-index:-3;
+}
+
+#stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 8px #fff;
+  animation:shine 2.5s infinite alternate;
+}
+
+@keyframes shine{
+  from{opacity:.15;transform:scale(.7)}
+  to{opacity:1;transform:scale(1.6)}
+}
+
+.confetti{
+  position:absolute;
+  top:-20px;
+  width:3px;height:9px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(600deg);opacity:0}
+}
+
+.page{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 20px 76px;
+  opacity:0;
+  transition:opacity .45s ease;
+}
+
+.page.active{
+  display:flex;
+  opacity:1;
+}
+
+.content{
+  width:100%;
+  max-width:520px;
+  animation:slideInLeft .55s cubic-bezier(.22,.9,.36,1);
+}
+
+.page.slide-back .content{
+  animation:slideInRight .55s cubic-bezier(.22,.9,.36,1);
+}
+
+@keyframes slideInLeft{
+  from{transform:translateX(65px) scale(.97);opacity:0}
+  to{transform:translateX(0) scale(1);opacity:1}
+}
+
+@keyframes slideInRight{
+  from{transform:translateX(-65px) scale(.97);opacity:0}
+  to{transform:translateX(0) scale(1);opacity:1}
+}
+
+.script{font-family:'Great Vibes',cursive}
+
+button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  border:1px solid #c99b83;
+  color:#f9e8dc;
+  background:linear-gradient(135deg,#6b2031,#39000d);
+  padding:10px 26px;
+  min-height:42px;
+  border-radius:999px;
+  font-family:'Cormorant Garamond','Cairo',serif;
+  font-size:17px;
+  line-height:1;
+  cursor:pointer;
+  margin:10px 5px;
+  box-shadow:0 5px 20px #16000655;
+  transition:.25s;
+}
+
+button:active{transform:scale(.95)}
+
+/* SMALL BOTTOM MUSIC BUTTON */
+.music-mini{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  z-index:30;
+  width:40px;
+  height:40px;
+  min-height:40px;
+  padding:0;
+  margin:0;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  background:rgba(74,10,25,.78);
+  border:1px solid rgba(201,155,131,.65);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+
+.small-label{
+  font-size:10px;
+  letter-spacing:6px;
+  color:#c7a49d;
+  margin-top:12px;
+}
+
+/* PAGE 1 */
+
+.year{
+  font-size:85px;
+  letter-spacing:15px;
+  padding-left:15px;
+}
+
+.count-title{
+  font-size:45px;
+  margin:15px 0 25px;
+}
+
+.timer{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+}
+
+.timer b{
+  font-size:27px;
+  font-weight:400;
+  display:block;
+}
+
+.timer small{
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#c5a49d;
+}
+
+.timer span{font-size:23px}
+
+/* PAGE 2 */
+
+.happy{
+  font-size:clamp(70px,16vw,110px);
+  line-height:.9;
+  text-shadow:0 0 25px #ffb4c533;
+}
+
+.happy span{display:block}
+
+.subtitle{
+  font-size:22px;
+  margin-top:25px;
+  color:#e3bcb4;
+  white-space:nowrap;
+}
+
+/* PAGE 3 ENVELOPE */
+
+.envelope{
+  position:relative;
+  width:260px;
+  height:180px;
+  margin:22px auto 12px;
+  cursor:pointer;
+  filter:drop-shadow(0 15px 20px #16000699);
+}
+
+.env-base{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#69182b,#35000b);
+  border:1px solid #b27b80;
+}
+
+.env-base:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(35deg,transparent 49%,#9a5360 50%,transparent 51%),
+  linear-gradient(145deg,transparent 49%,#9a5360 50%,transparent 51%);
+}
+
+.flap{
+  position:absolute;
+  inset:0 0 auto;
+  height:60%;
+  background:linear-gradient(145deg,#842d42,#4b0919);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .85s cubic-bezier(.4,0,.2,1);
+  z-index:3;
+}
+
+.seal{
+  position:absolute;
+  width:46px;height:46px;
+  background:radial-gradient(circle at 30% 25%,#d18b73,#77283a);
+  border:2px solid #c99b83;
+  border-radius:50%;
+  top:48%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:4;
+  transition:transform .45s ease;
+}
+
+.seal:after{
+  content:"♥";
+  position:absolute;
+  inset:9px;
+  color:#f5d5bd;
+  font-size:20px;
+}
+
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{transform:translate(-50%,-50%) scale(.92)}
+
+/* SMOOTH COLLAPSIBLE LETTER */
+.letter-wrap{
+  display:grid;
+  grid-template-rows:0fr;
+  max-width:400px;
+  margin:10px auto 12px;
+  transition:grid-template-rows .85s cubic-bezier(.22,.9,.36,1);
+}
+
+.letter-wrap.show{
+  grid-template-rows:1fr;
+}
+
+.letter-clip{
+  overflow:hidden;
+  padding:4px 2px 12px;
+}
+
+.letter{
+  position:relative;
+  background:
+    radial-gradient(circle at top left,rgba(201,155,131,.18),transparent 55%),
+    radial-gradient(circle at bottom right,rgba(120,38,58,.12),transparent 55%),
+    linear-gradient(160deg,#fff7ee,#ebd5c1);
+  color:#5f2634;
+  padding:30px 24px 22px;
+  border-radius:14px;
+  box-shadow:0 16px 38px rgba(15,0,5,.65),inset 0 0 0 1px rgba(194,151,126,.55);
+  line-height:1.78;
+  font-size:19px;
+  opacity:0;
+  transform:translateY(-26px) scale(.97);
+  transition:opacity .65s ease,transform .8s cubic-bezier(.22,.9,.36,1);
+}
+
+.letter::before{
+  content:"✦";
+  position:absolute;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:12px;
+  color:#b4816f;
+  opacity:.85;
+}
+
+.letter::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(178,123,128,.35);
+  border-radius:10px;
+  pointer-events:none;
+}
+
+.letter-wrap.show .letter{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  transition-delay:.12s;
+}
+
+.lang-switch{
+  position:relative;
+  z-index:2;
+  display:inline-flex;
+  gap:6px;
+  margin-top:16px;
+  background:rgba(100,45,58,.08);
+  padding:4px;
+  border-radius:999px;
+}
+
+.lang-btn{
+  margin:0;
+  padding:5px 14px;
+  min-height:auto;
+  font-size:13px;
+  border-radius:999px;
+  border:1px solid #b58478;
+  background:transparent;
+  color:#642d3a;
+  box-shadow:none;
+}
+
+.lang-btn.active{
+  background:#642d3a;
+  color:#fbf2e7;
+}
+
+/* PHOTOS - LARGER & SIDE SLIDE */
+
+.photo-title{
+  font-size:38px;
+  margin-bottom:18px;
+}
+
+.photo{
+  width:min(86vw,375px);
+  padding:13px 13px 0;
+  background:#f8eee5;
+  margin:auto;
+  border-radius:6px;
+  box-shadow:0 18px 40px #0c0003cc;
+  transform:rotate(-0.8deg);
+  touch-action:pan-y;
+}
+
+.photo img{
+  width:100%;
+  aspect-ratio:4/5;
+  max-height:58vh;
+  object-fit:cover;
+  display:block;
+  border-radius:3px;
+  background:#d9c6bb;
+}
+
+.photo .caption{
+  height:56px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#8b4655;
+  font-size:33px;
+}
+
+.photo-buttons{
+  margin-top:20px;
+}
+
+/* END */
+
+.end-title{
+  font-size:clamp(48px,12vw,70px);
+  line-height:1.1;
+}
+
+.end-sub{
+  font-size:20px;
+  color:#d7b7ae;
+  margin-top:15px;
+  white-space:nowrap;
+}
+
+.end-with-you{
+  font-size:22px;
+  color:#f4d8cf;
+  margin-top:8px;
+  white-space:nowrap;
+}
+
+.page-number{
+  position:absolute;
+  bottom:22px;
+  left:0;right:0;
+  color:#b18c8c;
+  font-size:10px;
+  letter-spacing:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+<div id="stars"></div>
+
+<button class="music-mini" id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Toggle music">♪</button>
+
+<!-- MUSIC HIDDEN -->
+<audio id="music" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+  <div class="content">
+    <div class="year">2027</div>
+    <div class="small-label">NEW YEAR</div>
+    <div class="script count-title">Countdown</div>
+
+    <div class="timer">
+      <div><b id="days">00</b><small>DAYS</small></div>
+      <span>:</span>
+      <div><b id="hours">00</b><small>HOURS</small></div>
+      <span>:</span>
+      <div><b id="minutes">00</b><small>MINUTES</small></div>
+      <span>:</span>
+      <div><b id="seconds">00</b><small>SECONDS</small></div>
+    </div>
+
+    <p class="subtitle">A beautiful year is waiting...</p>
+    <button onclick="nextPage(2, false)">Start our story ♥</button>
+  </div>
+  <div class="page-number">01 / 09</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+  <div class="content">
+    <h1 class="script happy">
+      <span>Happy</span>
+      <span>New Year</span>
+    </h1>
+    <p class="subtitle">Welcome to 2027 with you ❤️</p>
+    <button onclick="nextPage(3, false)">Continue</button>
+  </div>
+  <div class="page-number">02 / 09</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+  <div class="content">
+    <div class="script" style="font-size:40px">A little surprise</div>
+
+    <div class="envelope" id="envelope" onclick="toggleLetter()">
+      <div class="env-base"></div>
+      <div class="flap"></div>
+      <div class="seal"></div>
+    </div>
+
+    <p id="hint" class="small-label">TAP THE ENVELOPE</p>
+
+    <div class="letter-wrap" id="letterWrap">
+      <div class="letter-clip">
+        <div class="letter" id="letter">
+          <div id="letterEn" style="position:relative;z-index:2;font-family:'Cormorant Garamond',serif;font-size:21px;">
+            My favorite part of this year<br>
+            is every beautiful memory.<br><br>
+            I hope we make many more.<br>
+            Happy New Year, my love ❤️
+          </div>
+          <div id="letterAr" dir="rtl" style="position:relative;z-index:2;display:none;font-family:'Cairo',sans-serif;font-size:17px;">
+            أحلى حاجة في السنة دي<br>
+            هي كل ذكرى جميلة جمعتنا.<br><br>
+            يارب نعمل ذكريات أكتر وأحلى.<br>
+            كل سنة وإنتِ طيبة يا حبيبتي ❤️
+          </div>
+
+          <div class="lang-switch">
+            <button class="lang-btn active" id="btnEn" type="button" onclick="setLetterLang('en')">English</button>
+            <button class="lang-btn" id="btnAr" type="button" onclick="setLetterLang('ar')">عربي</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="nextPage(4, false)">Continue ♥</button>
+  </div>
+  <div class="page-number">03 / 09</div>
+</section>
+
+<!-- PHOTO 1 -->
+<section class="page" id="p4">
+  <div class="content">
+    <h2 class="script photo-title">Our Memories</h2>
+    <figure class="photo">
+      <img src="photo1.JPG" alt="Memory 1">
+      <figcaption class="script caption">❤️</figcaption>
+    </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(3, true)">Back</button>
+      <button onclick="nextPage(5, false)">Next ♥</button>
+    </div>
+  </div>
+  <div class="page-number">04 / 09</div>
+</section>
+
+<!-- PHOTO 2 -->
+<section class="page" id="p5">
+  <div class="content">
+    <h2 class="script photo-title">A beautiful moment</h2>
+    <figure class="photo">
+      <img src="photo2.JPG" alt="Memory 2">
+      <figcaption class="script caption">😍</figcaption>
+    </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(4, true)">Back</button>
+      <button onclick="nextPage(6, false)">Next ♥</button>
+    </div>
+  </div>
+  <div class="page-number">05 / 09</div>
+</section>
+
+<!-- PHOTO 3 -->
+<section class="page" id="p6">
+  <div class="content">
+    <h2 class="script photo-title">Moments to remember</h2>
+    <figure class="photo">
+      <img src="photo3.JPG" alt="Memory 3">
+      <figcaption class="script caption">😘</figcaption>
+    </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(5, true)">Back</button>
+      <button onclick="nextPage(7, false)">Next ♥</button>
+    </div>
+  </div>
+  <div class="page-number">06 / 09</div>
+</section>
+
+<!-- PHOTO 4 -->
+<section class="page" id="p7">
+  <div class="content">
+    <h2 class="script photo-title">Forever in my heart</h2>
+    <figure class="photo">
+      <img src="photo4.JPG" alt="Memory 4">
+      <figcaption class="script caption">😍❤️</figcaption>
+    </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(6, true)">Back</button>
+      <button onclick="nextPage(8, false)">Next ♥</button>
+    </div>
+  </div>
+  <div class="page-number">07 / 09</div>
+</section>
+
+<!-- PHOTO 5 -->
+<section class="page" id="p8">
+  <div class="content">
+    <h2 class="script photo-title">One more memory</h2>
+    <figure class="photo">
+      <img src="photo5.JPG" alt="Memory 5">
+      <figcaption class="script caption">😘😘</figcaption>
+    </figure>
+    <div class="photo-buttons">
+      <button onclick="nextPage(7, true)">Back</button>
+      <button onclick="nextPage(9, false)">The End ♥</button>
+    </div>
+  </div>
+  <div class="page-number">08 / 09</div>
+</section>
+
+<!-- FINAL PAGE -->
+<section class="page" id="p9">
+  <div class="content">
+    <div class="script" style="font-size:30px">Made with love</div>
+    <div class="script end-title">Welcome 2027</div>
+    <p class="end-sub">To more memories, more smiles, and more love ❤️</p>
+    <p class="end-with-you">Welcome with me in 2027 ❤️</p>
+    <button onclick="nextPage(1, true)">Start Again</button>
+  </div>
+  <div class="page-number">09 / 09</div>
+</section>
+
+<script>
+
+/* STARS */
+const stars=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+  const s=document.createElement("i");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*4+"s";
+  stars.appendChild(s);
+}
+
+/* CONFETTI */
+const colors=["#e8c7a8","#d6a7a4","#f0e1d4","#b98672"];
+
+for(let i=0;i<65;i++){
+  const c=document.createElement("i");
+  c.className="confetti";
+  c.style.left=Math.random()*100+"%";
+  c.style.background=colors[i%colors.length];
+  c.style.animationDuration=(7+Math.random()*9)+"s";
+  c.style.animationDelay=(-Math.random()*12)+"s";
+  document.body.appendChild(c);
+}
+
+/* MUSIC */
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+let musicStarted=false;
+let manualPaused=false;
+
+function updateMusicBtn(){
+  musicBtn.textContent=music.paused?"♪":"❚❚";
+}
+
+function startMusicOnce(){
+  if(musicStarted || manualPaused)return;
+  music.volume=0.65;
+  music.play().then(()=>{
+    musicStarted=true;
+    updateMusicBtn();
+  }).catch(()=>{});
+}
+
+function toggleMusic(){
+  if(music.paused){
+    manualPaused=false;
+    music.volume=0.65;
+    music.play().then(()=>{
+      musicStarted=true;
+      updateMusicBtn();
+    }).catch(()=>{
+      musicBtn.textContent="!";
+    });
+  }else{
+    manualPaused=true;
+    music.pause();
+    updateMusicBtn();
+  }
+}
+
+document.addEventListener("pointerdown",()=>{
+  startMusicOnce();
+},{once:true,passive:true});
+
+music.addEventListener("error",()=>{
+  musicBtn.textContent="!";
+});
+
+/* PAGE NAVIGATION */
+let currentPage=1;
+
+function nextPage(n, isBack=false){
+  const currentEl=document.getElementById("p"+currentPage);
+  currentEl.classList.remove("active","slide-back");
+
+  currentPage=n;
+
+  const page=document.getElementById("p"+n);
+  page.classList.toggle("slide-back",isBack);
+  page.classList.add("active");
+
+  window.scrollTo(0,0);
+  startMusicOnce();
+}
+
+/* SWIPE ON PHOTOS */
+let startX=0;
+document.querySelectorAll(".photo").forEach(frame=>{
+  frame.addEventListener("touchstart",e=>{
+    startX=e.changedTouches[0].clientX;
+  },{passive:true});
+
+  frame.addEventListener("touchend",e=>{
+    const diff=startX-e.changedTouches[0].clientX;
+    if(Math.abs(diff)<50)return;
+    if(diff>0 && currentPage<9)nextPage(currentPage+1,false);
+    if(diff<0 && currentPage>1)nextPage(currentPage-1,true);
+  },{passive:true});
+});
+
+/* COUNTDOWN */
+function updateCountdown(){
+  const target=new Date(2027,0,1,0,0,0).getTime();
+  const left=Math.max(0,target-Date.now());
+
+  document.getElementById("days").textContent=
+    String(Math.floor(left/86400000)).padStart(2,"0");
+
+  document.getElementById("hours").textContent=
+    String(Math.floor(left/3600000)%24).padStart(2,"0");
+
+  document.getElementById("minutes").textContent=
+    String(Math.floor(left/60000)%60).padStart(2,"0");
+
+  document.getElementById("seconds").textContent=
+    String(Math.floor(left/1000)%60).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* OPEN / CLOSE LETTER & LANGUAGE */
+let letterOpen=false;
+
+function toggleLetter(){
+  letterOpen=!letterOpen;
+  const env=document.getElementById("envelope");
+  const wrap=document.getElementById("letterWrap");
+  const hint=document.getElementById("hint");
+
+  env.classList.toggle("open",letterOpen);
+  wrap.classList.toggle("show",letterOpen);
+  hint.textContent=letterOpen?"TAP TO CLOSE ♥":"TAP THE ENVELOPE";
+  startMusicOnce();
+}
+
+function setLetterLang(lang){
+  const isAr=lang==="ar";
+  document.getElementById("letterEn").style.display=isAr?"none":"block";
+  document.getElementById("letterAr").style.display=isAr?"block":"none";
+  document.getElementById("btnEn").classList.toggle("active",!isAr);
+  document.getElementById("btnAr").classList.toggle("active",isAr);
+}
+
+</script>
+
+</body>
+</html>
