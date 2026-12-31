@@ -119,6 +119,12 @@ button{
 
 button:active{transform:scale(.95)}
 
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  filter:grayscale(.3);
+}
+
 /* SMALL BOTTOM MUSIC BUTTON */
 .music-mini{
   position:fixed;
@@ -147,6 +153,28 @@ button:active{transform:scale(.95)}
   letter-spacing:6px;
   color:#c7a49d;
   margin-top:12px;
+}
+
+.lock-msg{
+  font-family:'Cairo',sans-serif;
+  font-size:14px;
+  color:#e3bcb4;
+  margin-top:14px;
+  letter-spacing:.3px;
+  opacity:.9;
+}
+
+#startBtn.hidden{
+  display:none;
+}
+
+#startBtn.reveal{
+  animation:popIn .7s cubic-bezier(.22,.9,.36,1);
+}
+
+@keyframes popIn{
+  from{transform:scale(.85);opacity:0}
+  to{transform:scale(1);opacity:1}
 }
 
 /* PAGE 1 */
@@ -453,7 +481,8 @@ button:active{transform:scale(.95)}
     </div>
 
     <p class="subtitle">A beautiful year is waiting...</p>
-    <button onclick="nextPage(2, false)">Start our story ♥</button>
+    <p class="lock-msg" id="lockMsg" dir="rtl">المفاجأة هتفتح الساعة 12:00 بالظبط ❤️</p>
+    <button id="startBtn" class="hidden" onclick="nextPage(2, false)">Start our story ♥</button>
   </div>
   <div class="page-number">01 / 09</div>
 </section>
@@ -676,10 +705,28 @@ music.addEventListener("error",()=>{
   musicBtn.textContent="!";
 });
 
+/* LOCK TARGET: 12:00 AM Jan 1, 2027 (Egypt time UTC+2) */
+const TARGET_TIME = new Date("2027-01-01T00:00:00+02:00").getTime();
+const IS_PREVIEW = new URLSearchParams(window.location.search).get("preview") === "1";
+let isUnlocked = IS_PREVIEW;
+
+const startBtn = document.getElementById("startBtn");
+const lockMsg = document.getElementById("lockMsg");
+
+function unlockSurprise(){
+  if(isUnlocked && !startBtn.classList.contains("hidden")) return;
+  isUnlocked = true;
+  lockMsg.style.display = "none";
+  startBtn.classList.remove("hidden");
+  startBtn.classList.add("reveal");
+}
+
 /* PAGE NAVIGATION */
 let currentPage=1;
 
 function nextPage(n, isBack=false){
+  if(n > 1 && !isUnlocked) return;
+
   const currentEl=document.getElementById("p"+currentPage);
   currentEl.classList.remove("active","slide-back");
 
@@ -701,6 +748,7 @@ document.querySelectorAll(".photo").forEach(frame=>{
   },{passive:true});
 
   frame.addEventListener("touchend",e=>{
+    if(!isUnlocked) return;
     const diff=startX-e.changedTouches[0].clientX;
     if(Math.abs(diff)<50)return;
     if(diff>0 && currentPage<9)nextPage(currentPage+1,false);
@@ -710,8 +758,7 @@ document.querySelectorAll(".photo").forEach(frame=>{
 
 /* COUNTDOWN */
 function updateCountdown(){
-  const target=new Date(2027,0,1,0,0,0).getTime();
-  const left=Math.max(0,target-Date.now());
+  const left=Math.max(0,TARGET_TIME-Date.now());
 
   document.getElementById("days").textContent=
     String(Math.floor(left/86400000)).padStart(2,"0");
@@ -724,6 +771,10 @@ function updateCountdown(){
 
   document.getElementById("seconds").textContent=
     String(Math.floor(left/1000)%60).padStart(2,"0");
+
+  if(left <= 0 || IS_PREVIEW){
+    unlockSurprise();
+  }
 }
 
 updateCountdown();
@@ -733,6 +784,7 @@ setInterval(updateCountdown,1000);
 let letterOpen=false;
 
 function toggleLetter(){
+  if(!isUnlocked) return;
   letterOpen=!letterOpen;
   const env=document.getElementById("envelope");
   const wrap=document.getElementById("letterWrap");
